@@ -32,6 +32,11 @@ voice-clone-vi/
 │   ├── raw/                  # Source audio/video inputs
 │   ├── references/           # Clean speaker reference clips (6-15s)
 │   └── outputs/              # Synthesized Vietnamese audio outputs
+├── docs/
+│   ├── reports/              # Project reports (PDF, DOCX, Markdown, LaTeX)
+│   ├── slides/               # Presentation slides
+│   ├── architecture/         # System design & diagrams
+│   └── references/           # Papers & reference materials
 ├── notebooks/                # Experiments & prototyping
 ├── scripts/                  # CLI & helper scripts
 ├── src/voice_clone_vi/
