@@ -93,6 +93,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=24000,
         help="Target WAV sample rate in Hz (default: 24000)",
     )
+    parser.add_argument(
+        "--ffmpeg-location",
+        default=None,
+        help="Explicit path to ffmpeg executable or directory containing ffmpeg & ffprobe",
+    )
     return parser
 
 
@@ -106,6 +111,7 @@ def main(argv: list[str] | None = None) -> int:
             sample_rate=args.sample_rate,
             download_video=args.download_video,
             subtitle_langs=sub_langs,
+            ffmpeg_location=args.ffmpeg_location,
         ),
         separator=VocalSeparatorConfig(
             backend="none" if args.no_separate else "demucs",

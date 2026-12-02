@@ -24,6 +24,7 @@ class YouTubeDownloadConfig:
     include_auto_subtitles: bool = True
     subtitle_format: str = "vtt"
     yt_dlp_bin: str = "yt-dlp"
+    ffmpeg_location: str | None = None
 
 
 class YouTubeDownloader:
@@ -56,6 +57,14 @@ class YouTubeDownloader:
             "-o",
             output_template,
         ]
+
+        ffmpeg_loc = self.config.ffmpeg_location
+        if not ffmpeg_loc:
+            resolved_ffmpeg = shutil.which("ffmpeg")
+            if resolved_ffmpeg:
+                ffmpeg_loc = str(Path(resolved_ffmpeg).resolve().parent)
+        if ffmpeg_loc:
+            cmd.extend(["--ffmpeg-location", ffmpeg_loc])
 
         if self.config.download_video:
             cmd.extend(["-f", "bv*+ba/b", "--merge-output-format", "mp4"])
