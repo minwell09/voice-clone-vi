@@ -2,6 +2,23 @@ pipeline:
   target_language: "vi"
   device: "auto" # auto | cuda | cpu
 
+ingestion:
+  sample_rate: 24000
+  channels: 1
+  download_video: false
+  subtitle_langs: ["en", "vi"]
+  include_auto_subtitles: true
+  vocal_separator:
+    backend: "demucs" # demucs | none
+    model_name: "htdemucs"
+  segmenter:
+    min_duration: 1.5
+    max_duration: 15.0
+    max_merge_gap: 0.6
+    padding_seconds: 0.08
+    reference_min_duration: 6.0
+    reference_max_duration: 12.0
+
 asr:
   provider: "faster-whisper"
   model_size: "large-v3"
