@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voice-clone-vi"
+version = "0.1.0"
+description = "Voice cloning and speech-to-Vietnamese dubbing NLP pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+asr = [
+    "faster-whisper>=1.0.0",
+]
+translation = [
+    "transformers>=4.40.0",
+    "sentencepiece>=0.2.0",
+]
+tts = [
+    "torch>=2.1.0",
+    "torchaudio>=2.1.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

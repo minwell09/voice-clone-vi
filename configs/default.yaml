@@ -1,0 +1,18 @@
+pipeline:
+  target_language: "vi"
+  device: "auto" # auto | cuda | cpu
+
+asr:
+  provider: "faster-whisper"
+  model_size: "large-v3"
+  source_language: null # null = auto-detect
+
+translation:
+  provider: "llm" # llm | nmt
+  target_language: "Vietnamese"
+  preserve_tone: true
+
+tts:
+  provider: "vixtts" # vixtts | xtts-v2 | f5-tts
+  sample_rate: 24000
+  reference_max_seconds: 15

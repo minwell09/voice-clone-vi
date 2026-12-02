@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Model weights & caches
+models/
+checkpoints/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+
+# Media & generated audio
+data/raw/*
+!data/raw/.gitkeep
+data/references/*
+!data/references/.gitkeep
+data/outputs/*
+!data/outputs/.gitkeep
+*.wav
+*.mp3
+*.flac
+*.mp4
+
+# Environment & IDE
+.env
+.DS_Store
+.vscode/
+.idea/
