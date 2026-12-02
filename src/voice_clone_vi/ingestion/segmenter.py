@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Sequence
 
 from .schemas import PreparedSegment, SubtitleSegment
+from .youtube import resolve_ffmpeg
 
 
 @dataclass
@@ -25,6 +26,7 @@ class SegmenterConfig:
     channels: int = 1
     reference_min_duration: float = 6.0
     reference_max_duration: float = 12.0
+    ffmpeg_location: str | None = None
 
 
 def consolidate_segments(
@@ -94,7 +96,7 @@ class AudioSegmenter:
         self.config = config or SegmenterConfig()
 
     def _ensure_ffmpeg(self) -> str:
-        ffmpeg = shutil.which("ffmpeg")
+        ffmpeg, _ = resolve_ffmpeg(self.config.ffmpeg_location)
         if not ffmpeg:
             raise RuntimeError(
                 "'ffmpeg' was not found on PATH. Install ffmpeg to slice audio segments."

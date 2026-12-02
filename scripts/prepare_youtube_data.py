@@ -118,11 +118,13 @@ def main(argv: list[str] | None = None) -> int:
             model_name=args.demucs_model,
             device=args.device,
             sample_rate=args.sample_rate,
+            ffmpeg_location=args.ffmpeg_location,
         ),
         segmenter=SegmenterConfig(
             min_duration=args.min_duration,
             max_duration=args.max_duration,
             sample_rate=args.sample_rate,
+            ffmpeg_location=args.ffmpeg_location,
         ),
         use_asr_fallback=not args.no_asr_fallback,
         force_asr=args.force_asr,

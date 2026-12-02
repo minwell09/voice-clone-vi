@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .schemas import SeparationResult
+from .youtube import resolve_ffmpeg
 
 
 @dataclass
@@ -20,6 +21,7 @@ class VocalSeparatorConfig:
     device: str = "auto"  # auto | cuda | cpu
     sample_rate: int = 24000
     channels: int = 1
+    ffmpeg_location: str | None = None
 
 
 class VocalSeparator:
@@ -87,7 +89,7 @@ class VocalSeparator:
         )
 
     def _normalize_wav(self, src: Path, dst: Path) -> None:
-        ffmpeg = shutil.which("ffmpeg")
+        ffmpeg, _ = resolve_ffmpeg(self.config.ffmpeg_location)
         if not ffmpeg:
             shutil.copy2(src, dst)
             return

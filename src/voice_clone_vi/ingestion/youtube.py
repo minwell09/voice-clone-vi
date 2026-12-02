@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 from dataclasses import dataclass
@@ -10,6 +11,40 @@ from pathlib import Path
 from typing import Sequence
 
 from .schemas import DownloadResult
+
+
+def resolve_ffmpeg(ffmpeg_location: str | None = None) -> tuple[str | None, str | None]:
+    """Return `(ffmpeg_executable, ffmpeg_directory)` or `(None, None)` if unavailable."""
+    if ffmpeg_location:
+        loc = Path(ffmpeg_location).expanduser().resolve()
+        if loc.is_file():
+            return str(loc), str(loc.parent)
+        if loc.is_dir():
+            for name in ("ffmpeg.exe", "ffmpeg"):
+                candidate = loc / name
+                if candidate.is_file():
+                    return str(candidate), str(loc)
+            return None, str(loc)
+
+    found = shutil.which("ffmpeg")
+    if not found and os.name == "nt":
+        proc = subprocess.run(
+            ["where.exe", "ffmpeg"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode == 0:
+            for line in proc.stdout.splitlines():
+                candidate = Path(line.strip())
+                if candidate.is_file():
+                    found = str(candidate)
+                    break
+
+    if found:
+        resolved = Path(found).resolve()
+        return str(resolved), str(resolved.parent)
+    return None, None
 
 
 @dataclass
@@ -58,13 +93,9 @@ class YouTubeDownloader:
             output_template,
         ]
 
-        ffmpeg_loc = self.config.ffmpeg_location
-        if not ffmpeg_loc:
-            resolved_ffmpeg = shutil.which("ffmpeg")
-            if resolved_ffmpeg:
-                ffmpeg_loc = str(Path(resolved_ffmpeg).resolve().parent)
-        if ffmpeg_loc:
-            cmd.extend(["--ffmpeg-location", ffmpeg_loc])
+        _ffmpeg_exe, ffmpeg_dir = resolve_ffmpeg(self.config.ffmpeg_location)
+        if ffmpeg_dir:
+            cmd.extend(["--ffmpeg-location", ffmpeg_dir])
 
         if self.config.download_video:
             cmd.extend(["-f", "bv*+ba/b", "--merge-output-format", "mp4"])
@@ -156,7 +187,7 @@ class YouTubeDownloader:
         )
 
     def _extract_audio_from_video(self, video_path: Path, audio_path: Path) -> None:
-        ffmpeg = shutil.which("ffmpeg")
+        ffmpeg, _ = resolve_ffmpeg(self.config.ffmpeg_location)
         if not ffmpeg:
             raise RuntimeError(
                 "'ffmpeg' was not found on PATH. Install ffmpeg to extract audio."
